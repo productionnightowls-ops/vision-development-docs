@@ -5,9 +5,11 @@ A responsive, static documentation landing page. It can be deployed directly to 
 ## Customize before publishing
 
 1. The Tebex buttons already point to `https://visiondevelopment.tebex.io/`.
-2. The Vision Loadingscreen guide is available at `vision-loadingscreen.html`.
+2. Product guides: `vision-loadingscreen.html`, `vision-resourcemanager.html`, `vision-rental.html`, and `illenium-appearance.html`.
 3. Replace the example support copy with your support contact and Discord link.
 4. Replace `logonew.png` if you update the brand logo.
+
+The script source folders are not part of this website repository. Only the documentation pages are published here.
 
 ## Deploy to Vercel
 
