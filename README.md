@@ -4,7 +4,7 @@ A responsive, static documentation landing page. It can be deployed directly to 
 
 ## Customize before publishing
 
-1. Replace every `https://YOUR-STORE.tebex.io` in `index.html` with your Tebex store URL.
+1. The Tebex buttons already point to `https://visiondevelopment.tebex.io/`.
 2. Update the example setup and support copy with your products, server platform, and support contact.
 3. Replace the year, logo mark, and colors if your brand uses different details.
 
