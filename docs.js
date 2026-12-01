@@ -12,8 +12,8 @@
       { href: 'vision-loadingscreen.html', label: 'Vision Loadingscreen', sections: [['overview', 'Overview'], ['install', 'Installation'], ['config', 'Configuration'], ['logo', 'Logo'], ['troubleshoot', 'Troubleshooting']] },
       { href: 'vision-resourcemanager.html', label: 'Resource Manager', sections: [['overview', 'Overview'], ['install', 'Installation'], ['permissions', 'Permissions'], ['config', 'Configuration'], ['troubleshoot', 'Troubleshooting']] },
       { href: 'vision-rental.html', label: 'Vision Rental', sections: [['overview', 'Player flow'], ['install', 'Installation'], ['creator', 'Station creator'], ['config', 'Configuration'], ['troubleshoot', 'Troubleshooting']] },
+      { href: 'illenium-appearance.html', label: 'Illenium Appearance', sections: [['overview', 'Overview'], ['install', 'Installation'], ['configure', 'Configuration'], ['shops', 'Shop locations'], ['troubleshoot', 'Troubleshooting']] },
     ] },
-    { title: 'COMMUNITY TOOLS', links: [{ href: 'illenium-appearance.html', label: 'Illenium Appearance', sections: [['overview', 'Overview'], ['install', 'Installation'], ['configure', 'Configuration'], ['shops', 'Shop locations'], ['troubleshoot', 'Troubleshooting']] }] },
   ];
   const pathname = location.pathname.split('/').pop() || 'index.html';
   const current = pages[pathname] ? pathname : 'index.html';
