@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#090910" />
+  <meta name="description" content="Vision-Queue documentation." />
+  <title>Vision-Queue — Vision Development Docs</title>
+  <link rel="icon" type="image/png" href="logonew.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body><div class="grain"></div>
+  <header class="topbar">
+    <a class="brand" href="index.html#top"><img class="brand-logo" src="logonew.png" alt="Vision Developments logo" /><span class="brand-name">VISION <b>DEVELOPMENT</b></span></a>
+    <nav class="top-links"><a class="active" href="index.html#docs">Documentation</a><a href="index.html#resources">Resources</a></nav>
+    <a class="store-button" href="https://visiondevelopment.tebex.io/" target="_blank" rel="noreferrer">Visit store <span>↗</span></a>
+  </header>
+  <main class="product-page">
+    <section class="product-hero">
+      <a class="back-link" href="index.html#vision-resources">← All documentation</a>
+      <div class="eyebrow"><span class="status-dot"></span> FIVEM RESOURCE · DISCORD PRIORITY QUEUE</div>
+      <h1><em>Vision-Queue</em></h1>
+      <p>A Discord priority queue for FiveM with a live connecting card: the player's Discord profile, priority tier badge, an animated progress bar, estimated wait time and players online, refreshed every second.</p>
+      <div class="product-tags"><span>DISCORD PRIORITY TIERS</span><span>LIVE CONNECTING CARD</span><span>DAILY LOGIN POINTS</span></div>
+    </section>
+    <div class="product-content">
+      <aside class="toc"><div class="toc-title">ON THIS PAGE</div><a href="#features">Features</a><a href="#requirements">Requirements</a><a href="#installation">Installation</a><a href="#discord-setup">Discord bot setup</a><a href="#images">Images</a><a href="#commands">Commands</a><a href="#permissions">Permissions</a><a href="#exports">Exports</a><a href="#priority">How priority is calculated</a></aside>
+      <div class="guide-article">
+        <section class="doc-panel" id="features"><div class="eyebrow muted">01 / FEATURES</div><h2>Features</h2>
+          <ul class="feature-list">
+            <li><strong>Discord priority tiers.</strong> Give each Discord role a tier (Staff, Diamond, Gold and so on) with its own points, badge colour and icon. Ace permissions work too.</li>
+            <li><strong>Live connecting card.</strong> Two layouts: <code>split</code> (profile on the left, big wait time on the right) and <code>classic</code> (list).</li>
+            <li><strong>Animated progress bar</strong> drawn as SVG, with an emoji fallback.</li>
+            <li><strong>Estimated wait.</strong> Calculated from how fast players were let in over the last 15 minutes.</li>
+            <li><strong>Daily login points and streaks.</strong> Regular players move up the queue. The total is capped so they can't sit at the top forever.</li>
+            <li><strong>Job priority.</strong> Police, EMS or any other job gets extra points, from QBCore, ESX or Discord roles.</li>
+            <li><strong>Crash grace.</strong> Players who disconnect get a temporary bonus when they come back.</li>
+            <li><strong>Reserved slots</strong> for high tiers.</li>
+            <li><strong>Bonus points</strong> saved in the database. Give them with a command or the <code>AddPoints</code> export, for example from a Tebex package.</li>
+            <li><strong>Maintenance mode.</strong> Staff only, with a reason and a "back in X min" message. It stays on across restarts.</li>
+            <li><strong>Test mode.</strong> Preview the card on an empty server.</li>
+            <li><strong>Fully translatable.</strong> All text is in <code>Config.Locale</code>.</li>
+            <li><strong>Optimized.</strong> Card images are cached, one shared snapshot is used per refresh, and Discord lookups are cached and handle rate limits.</li>
+          </ul>
+        </section>
+        <section class="doc-panel" id="requirements"><div class="eyebrow muted">02 / REQUIREMENTS</div><h2>Requirements</h2>
+          <ul class="feature-list">
+            <li><a href="https://github.com/overextended/oxmysql" target="_blank" rel="noreferrer"><code>oxmysql</code></a></li>
+            <li>A Discord bot, needed only for role-based tiers and avatars</li>
+          </ul>
+          <p>The database tables are created automatically on first start.</p>
+        </section>
+        <section class="doc-panel" id="installation"><div class="eyebrow muted">03 / INSTALLATION</div><h2>Installation</h2>
+          <ol class="steps">
+            <li><b>1.</b><span>Put <code>Vision-Queue</code> in your resources folder and add <code>ensure Vision-Queue</code> after <code>oxmysql</code> in <code>server.cfg</code>.</span></li>
+            <li><b>2.</b><span>Stop any other queue resource, for example <code>connectqueue</code>. Two queues will fight each other.</span></li>
+            <li><b>3.</b><span>Add your bot token and Discord server ID to <code>server.cfg</code>. <strong>Never put them in <code>config.lua</code>:</strong></span><pre><code>set vision_queue_bot_token "YOUR_BOT_TOKEN"
+set vision_queue_guild_id  "YOUR_DISCORD_SERVER_ID"</code></pre></li>
+            <li><b>4.</b><span>Optional: show your header image in FiveM's own connecting header:</span><pre><code>sets banner_connecting "https://your-image-host/header.png"
+sets banner_detail     "https://your-image-host/header.png"</code></pre></li>
+            <li><b>5.</b><span>Edit <code>config.lua</code>. Set your server name, image links, buttons, Discord role IDs for each tier, and job names.</span></li>
+          </ol>
+        </section>
+        <section class="doc-panel" id="discord-setup"><div class="eyebrow muted">04 / DISCORD BOT SETUP</div><h2>Discord bot setup</h2>
+          <ol class="steps">
+            <li><b>1.</b><span>Open <a href="https://discord.com/developers/applications" target="_blank" rel="noreferrer">https://discord.com/developers/applications</a> and choose <strong>New Application</strong>.</span></li>
+            <li><b>2.</b><span>Open <strong>Bot</strong>, choose <strong>Reset Token</strong> and copy the token into <code>server.cfg</code>.</span></li>
+            <li><b>3.</b><span>On the same page, turn on <strong>Server Members Intent</strong>.</span></li>
+            <li><b>4.</b><span>Open <strong>OAuth2 › URL Generator</strong>, tick the <code>bot</code> scope (no permissions needed), open the link and add the bot to your server.</span></li>
+            <li><b>5.</b><span>In Discord, turn on <strong>Settings › Advanced › Developer Mode</strong>. Then right-click your server to copy the Server ID, and right-click each role to copy its Role ID.</span></li>
+          </ol>
+        </section>
+        <section class="doc-panel" id="images"><div class="eyebrow muted">05 / IMAGES</div><h2>Images</h2>
+          <p>Use public direct links (fivemanage, imgur, Discord CDN). Recommended sizes:</p>
+          <div class="settings-table">
+            <div class="setting-row setting-head"><span>Image</span><span>Size</span></div>
+            <div class="setting-row"><code>BannerImage</code><span>1200 × 110</span></div>
+            <div class="setting-row"><code>HeaderImage</code><span>1200 × 260</span></div>
+            <div class="setting-row"><code>Logo</code><span>square, 256 × 256</span></div>
+          </div>
+        </section>
+        <section class="doc-panel" id="commands"><div class="eyebrow muted">06 / COMMANDS</div><h2>Commands</h2>
+          <p>Run these from the console, or in game with the <code>queue.admin</code> ace.</p>
+          <div class="settings-table">
+            <div class="setting-row setting-head"><span>Command</span><span>What it does</span></div>
+            <div class="setting-row"><span class="command-name"><code>queuepoints discord:123456 500</code></span><span>Add bonus points to a player (a <code>license:</code> identifier also works)</span></div>
+            <div class="setting-row"><span class="command-name"><code>queuelist</code></span><span>Show who is in the queue</span></div>
+            <div class="setting-row"><span class="command-name"><code>queuetest on 60</code> / <code>queuetest off</code></span><span>Hold every player in the queue for 60 s to preview the card</span></div>
+            <div class="setting-row"><span class="command-name"><code>queuemaintenance on 30 Server update</code> / <code>queuemaintenance off</code></span><span>Turn maintenance mode on (30 min, with a reason) or off</span></div>
+          </div>
+          <p>All command names can be changed in <code>Config.Commands</code>.</p>
+        </section>
+        <section class="doc-panel" id="permissions"><div class="eyebrow muted">07 / PERMISSIONS</div><h2>Permissions</h2>
+          <pre><code>add_ace group.admin queue.admin allow        # commands
+add_ace group.admin queue.maintenance allow  # join during maintenance
+add_ace group.admin queue.staff allow        # Staff tier by ace</code></pre>
+        </section>
+        <section class="doc-panel" id="exports"><div class="eyebrow muted">08 / EXPORTS</div><h2>Exports</h2>
+          <pre><code>exports['Vision-Queue']:GetQueueSize()                      -- number of players waiting
+exports['Vision-Queue']:AddPoints('discord:123456', 500)    -- returns the new bonus total
+exports['Vision-Queue']:IsMaintenance()                     -- true / false</code></pre>
+        </section>
+        <section class="doc-panel" id="priority"><div class="eyebrow muted">09 / HOW PRIORITY IS CALCULATED</div><h2>How priority is calculated</h2>
+          <pre><code>tier points + bonus points + daily login points + job points
++ minutes waited × PointsPerMinute + crash grace bonus</code></pre>
+          <p>The player with the most points goes first. On a tie, whoever joined the queue first goes first.</p>
+        </section>
+      </div>
+    </div>
+  </main>
+  <footer><a class="brand footer-brand" href="index.html#top"><img class="brand-logo" src="logonew.png" alt="Vision Developments logo" /><span class="brand-name">VISION <b>DEVELOPMENT</b></span></a><span>© 2026 Vision Development</span><div><a href="index.html#support">Support</a><a href="https://visiondevelopment.tebex.io/" target="_blank" rel="noreferrer">Tebex store ↗</a></div></footer>
+  <script src="docs.js"></script>
+  <script src="copy-code.js"></script>
+</body>
+</html>
